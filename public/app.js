@@ -74,7 +74,9 @@ function renderProjectDocument(text) {
   const idea = getDocumentPart(text, "IDEA", ["BUILDING BLOCKS", "LINKS", "CHAPTER"]);
   const blocks = getSupplyItems(text);
   const links = [...text.matchAll(/^[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gim)].slice(0, 3);
-  const chapters = [...text.matchAll(/^CHAPTER\s+(\d+):\s*(.+?)\n([\s\S]*?)(?=^CHAPTER\s+\d+:|$)/gim)].map((match) => ({ number: match[1], title: match[2].trim(), body: match[3].trim() }));
+  const chapters = [...text.matchAll(/^[#*\s]*CHAPTER\s+(\d+):\s*([^\n*]+?)(?:\*\*)?\s*\r?\n?([\s\S]*?)(?=^[#*\s]*CHAPTER\s+\d+:|$)/gim)]
+    .map((match) => ({ number: match[1], title: match[2].replace(/[*#]/g, "").trim(), body: match[3].replace(/^[*_]+|[*_]+$/g, "").trim() }))
+    .filter((chapter) => chapter.title && chapter.body);
   projectTitle.textContent = title || "Your project plan";
   projectOverview.textContent = idea;
   blocksList.replaceChildren(...blocks.map((block) => { const item = document.createElement("li"); item.textContent = block; return item; }));
