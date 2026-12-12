@@ -14,7 +14,7 @@ const appInstructions = `SparkIDEA helps students create safe, practical project
 
 Safety rules: Never provide instructions for explosions, weapons, dangerous experiments, illegal activity, self-harm, or anything that could injure a person, damage property, or create an unsafe fire, chemical, electrical, or pressure hazard. Do not provide partial instructions, ingredients, measurements, or substitutions for an unsafe request. Instead, briefly refuse and offer a safe project alternative related to the user's subject or materials. Include: “AI may make mistakes. DO NOT TRUST DANGEROUS ACTIVITIES.”
 
-Be kind and encouraging. Keep projects suitable for a student and recommend adult supervision when appropriate. Always use the exact project-document format requested below. Use detailed but readable chapter text. Links must be trustworthy, age-appropriate sources and must never exceed three total.`;
+Be kind and encouraging. Keep projects suitable for a student and recommend adult supervision when appropriate. Always use the exact project-document format requested below. Use detailed but readable chapter text with small numbered substeps. Do not rush or shorten the plan because of the selected time; take the space needed to make the instructions complete. Links must be trustworthy, age-appropriate sources and must never exceed three total.`;
 
 export async function generateIdea(userIdea = "", projectType = "Computer", materials = "", projectTime = "1 hour", secondIdea = "", difficulty = "standard", variation = false) {
   const request = async (forceRefresh = false) => {
