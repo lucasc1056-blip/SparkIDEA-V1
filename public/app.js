@@ -10,6 +10,8 @@ const materialsInput = document.querySelector("#materials");
 const projectType = document.querySelector("#project-type");
 const projectTime = document.querySelector("#project-time");
 const difficulty = document.querySelector("#difficulty");
+const optionalDetailsToggle = document.querySelector("#optional-details-toggle");
+const optionalDetails = document.querySelector("#optional-details");
 const generateButton = document.querySelector("#generate");
 const resultCard = document.querySelector("#result-card");
 const result = document.querySelector("#result");
@@ -25,6 +27,13 @@ const favoritesEmpty = document.querySelector("#favorites-empty");
 const favoritesList = document.querySelector("#favorites-list");
 const storageKey = "sparkidea-saved-ideas";
 let requestDifferentIdea = false;
+
+optionalDetailsToggle.addEventListener("click", () => {
+  const expanded = optionalDetailsToggle.getAttribute("aria-expanded") === "true";
+  optionalDetailsToggle.setAttribute("aria-expanded", String(!expanded));
+  optionalDetailsToggle.querySelector("span").textContent = expanded ? "+" : "−";
+  optionalDetails.hidden = expanded;
+});
 
 function getSupplyItems(text) {
   const section = getSection(text, "BUILDING BLOCKS", "STEPS");

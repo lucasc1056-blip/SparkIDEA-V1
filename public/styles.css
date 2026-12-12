@@ -13,6 +13,10 @@ textarea { min-height: 130px; resize: vertical; }
 textarea:focus { outline: 3px solid #f2c078; border-color: #c15432; }
 button { border: 0; border-radius: 999px; padding: 14px 21px; font: inherit; font-weight: 800; cursor: pointer; background: #c15432; color: white; margin-top: 16px; }
 button:hover { background: #9d3f27; } button:disabled { opacity: .55; cursor: wait; }
+.optional-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 24px; background: transparent; color: #172033; border: 1px solid #d8d3c8; border-radius: 14px; padding: 12px 15px; text-align: left; }
+.optional-toggle:hover { background: #fff8ed; color: #172033; }
+.optional-toggle span { font-size: 1.35rem; line-height: 1; font-weight: 500; }
+.optional-details { padding-bottom: 2px; }
 .secondary { background: #172033; } .secondary:hover { background: #303b52; }
 .safety { color: #7a4b22; font-size: .85rem; margin-bottom: 0; }
 .result-card { border-color: #eab56e; } #result { white-space: pre-wrap; line-height: 1.65; font-size: 1.08rem; }
