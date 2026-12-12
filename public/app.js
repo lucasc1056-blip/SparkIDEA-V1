@@ -74,8 +74,12 @@ function renderProjectDocument(text) {
   const idea = getDocumentPart(text, "IDEA", ["BUILDING BLOCKS", "LINKS", "CHAPTER"]);
   const blocks = getSupplyItems(text);
   const links = [...text.matchAll(/^[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gim)].slice(0, 3);
-  const chapters = [...text.matchAll(/^[#*\s]*CHAPTER\s+(\d+):\s*([^\n*]+)(?:\*\*)?\s*\r?\n?([\s\S]*?)(?=^[#*\s]*CHAPTER\s+\d+:|$)/gim)]
-    .map((match) => ({ number: match[1], title: match[2].replace(/[*#]/g, "").trim(), body: match[3].replace(/^[*_]+|[*_]+$/g, "").trim() }))
+  const chapters = [...text.matchAll(/^[#*\s]*CHAPTER\s+(\d+):[^\r\n]*[\r\n]+[\s\S]*?(?=^[#*\s]*CHAPTER\s+\d+:|$)/gim)]
+    .map((match) => {
+      const lines = match[0].trim().split(/\r?\n/);
+      const heading = lines.shift().match(/CHAPTER\s+(\d+):\s*(.*)$/i);
+      return { number: heading?.[1] || "", title: heading?.[2].replace(/[*_#]/g, "").trim() || "", body: lines.join("\n").replace(/^[*_]+|[*_]+$/g, "").trim() };
+    })
     .filter((chapter) => chapter.title && chapter.body);
   projectTitle.textContent = title || "Your project plan";
   projectOverview.textContent = idea;
