@@ -15,6 +15,15 @@ const optionalDetails = document.querySelector("#optional-details");
 const generateButton = document.querySelector("#generate");
 const resultCard = document.querySelector("#result-card");
 const result = document.querySelector("#result");
+const projectDocument = document.querySelector("#project-document");
+const projectTitle = document.querySelector("#project-title");
+const projectOverview = document.querySelector("#project-overview");
+const projectBlocks = document.querySelector("#project-blocks");
+const blocksList = document.querySelector("#blocks-list");
+const projectLinks = document.querySelector("#project-links");
+const linksList = document.querySelector("#links-list");
+const chapterList = document.querySelector("#chapter-list");
+const chapterContent = document.querySelector("#chapter-content");
 const riskWarning = document.querySelector("#risk-warning");
 const suppliesPanel = document.querySelector("#supplies-panel");
 const suppliesList = document.querySelector("#supplies-list");
@@ -36,7 +45,7 @@ optionalDetailsToggle.addEventListener("click", () => {
 });
 
 function getSupplyItems(text) {
-  const section = getSection(text, "BUILDING BLOCKS", "STEPS");
+  const section = getSection(text, "BUILDING BLOCKS", "LINKS|CHAPTER");
   return section
     .split("\n")
     .map((line) => line.replace(/^\s*[-*•]\s*/, "").trim())
@@ -52,10 +61,40 @@ function getIdeaText(text) {
 }
 
 function getStepItems(text) {
-  return getSection(text, "STEPS", "END")
-    .split("\n")
-    .map((line) => line.replace(/^\s*\d+[.)]\s*/, "").trim())
-    .filter(Boolean);
+  return [...text.matchAll(/CHAPTER\s+\d+:[^\n]*\n([\s\S]*?)(?=\nCHAPTER\s+\d+:|$)/gi)].map((match) => match[1].trim()).filter(Boolean);
+}
+
+function getDocumentPart(text, heading, nextHeadings) {
+  const next = nextHeadings.join("|");
+  return text.match(new RegExp(`^${heading}:\\s*([\\s\\S]*?)(?=^(${next}):|$)`, "im"))?.[1]?.trim() || "";
+}
+
+function renderProjectDocument(text) {
+  const title = getDocumentPart(text, "TITLE", ["IDEA", "BUILDING BLOCKS", "LINKS", "CHAPTER"]);
+  const idea = getDocumentPart(text, "IDEA", ["BUILDING BLOCKS", "LINKS", "CHAPTER"]);
+  const blocks = getSupplyItems(text);
+  const links = [...text.matchAll(/^[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gim)].slice(0, 3);
+  const chapters = [...text.matchAll(/^CHAPTER\s+(\d+):\s*(.+?)\n([\s\S]*?)(?=^CHAPTER\s+\d+:|$)/gim)].map((match) => ({ number: match[1], title: match[2].trim(), body: match[3].trim() }));
+  projectTitle.textContent = title || "Your project plan";
+  projectOverview.textContent = idea;
+  blocksList.replaceChildren(...blocks.map((block) => { const item = document.createElement("li"); item.textContent = block; return item; }));
+  projectBlocks.hidden = blocks.length === 0;
+  linksList.replaceChildren(...links.map(([, label, url]) => { const link = document.createElement("a"); link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = label; return link; }));
+  projectLinks.hidden = links.length === 0;
+  chapterList.replaceChildren();
+  chapterContent.replaceChildren();
+  chapters.forEach((chapter, index) => {
+    const id = `chapter-${chapter.number}`;
+    const navButton = document.createElement("button"); navButton.type = "button"; navButton.textContent = `${chapter.number}. ${chapter.title}`;
+    navButton.addEventListener("click", () => document.querySelector(`#${id}`).scrollIntoView({ behavior: "smooth" }));
+    chapterList.append(navButton);
+    const section = document.createElement("section"); section.className = "chapter"; section.id = id;
+    const heading = document.createElement("h2"); heading.textContent = `${chapter.number}. ${chapter.title}`; section.append(heading);
+    chapter.body.split(/\n\s*\n/).filter(Boolean).forEach((paragraph) => { const p = document.createElement("p"); p.textContent = paragraph.trim(); section.append(p); });
+    chapterContent.append(section);
+    if (index === 0) navButton.classList.add("active");
+  });
+  projectDocument.hidden = false;
 }
 
 function hasRiskySteps(text) {
@@ -171,6 +210,7 @@ ideaForm.addEventListener("submit", async (event) => {
       if (data.error?.fix) console.error(data.error.fix);
       throw new Error(data.error?.message || data.error || "I couldn’t make an idea right now.");
     }
+    renderProjectDocument(data.result);
     result.textContent = data.result;
     renderRiskWarning(data.result);
     renderSupplyChecklist(data.result);

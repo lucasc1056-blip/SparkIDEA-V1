@@ -20,6 +20,22 @@ button:hover { background: #9d3f27; } button:disabled { opacity: .55; cursor: wa
 .secondary { background: #172033; } .secondary:hover { background: #303b52; }
 .safety { color: #7a4b22; font-size: .85rem; margin-bottom: 0; }
 .result-card { border-color: #eab56e; } #result { white-space: pre-wrap; line-height: 1.65; font-size: 1.08rem; }
+.project-document { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; }
+.chapter-nav { border-right: 1px solid #e3ded3; padding-right: 18px; }
+.chapter-nav-label { margin: 5px 0 12px; color: #596273; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.chapter-nav button { display: block; width: 100%; margin: 0 0 7px; padding: 9px 10px; border-radius: 9px; background: transparent; color: #596273; text-align: left; font-size: .9rem; }
+.chapter-nav button:hover, .chapter-nav button.active { background: #fff0e6; color: #9d3f27; }
+.project-content h1 { max-width: none; margin: 0 0 12px; font-size: clamp(2.2rem, 6vw, 4rem); }
+.project-overview { color: #596273; font-size: 1.08rem; line-height: 1.6; }
+.project-blocks, .project-links { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e3ded3; }
+.project-blocks h2, .project-links h2 { margin-bottom: 8px; }
+.project-blocks ul { margin: 0; padding-left: 22px; line-height: 1.55; }
+.project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.project-links h2 { width: 100%; }
+.project-links a { color: #2f65c8; font-weight: 700; }
+.chapter { padding-top: 28px; margin-top: 28px; border-top: 1px solid #e3ded3; scroll-margin-top: 20px; }
+.chapter h2 { font-size: 1.55rem; margin-bottom: 10px; }
+.chapter p { line-height: 1.7; margin: 0 0 12px; }
 .risk-warning { margin-top: 24px; padding: 18px 20px; border: 2px solid #c15432; border-radius: 16px; background: #fff0e6; color: #6e281b; }
 .risk-warning strong { font-size: 1.05rem; }
 .risk-warning p { margin: 6px 0 0; line-height: 1.45; }
@@ -49,6 +65,7 @@ button:hover { background: #9d3f27; } button:disabled { opacity: .55; cursor: wa
 .examples { margin: 44px 0; } .examples h2 { color: #596273; }
 #examples-list { display: flex; flex-wrap: wrap; gap: 10px; } .example { margin: 0; background: #fffdf9; color: #172033; border: 1px solid #ded8cb; padding: 10px 14px; font-size: .9rem; }
 @media (max-width: 560px) { .shell { padding-top: 36px; } .card { padding: 21px; } }
+@media (max-width: 620px) { .project-document { grid-template-columns: 1fr; gap: 18px; } .chapter-nav { border-right: 0; border-bottom: 1px solid #e3ded3; padding: 0 0 12px; } .chapter-nav nav { display: flex; gap: 6px; overflow-x: auto; } .chapter-nav button { flex: 0 0 auto; width: auto; } }
 @media print {
   @page { size: auto; margin: 0.6in; }
   body { background: white; }

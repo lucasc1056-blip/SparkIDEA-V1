@@ -49,7 +49,15 @@
     </section>
     <section id="result-card" class="card result-card" hidden aria-live="polite">
       <p class="eyebrow">Your spark</p>
-      <div id="result"></div>
+      <div id="project-document" class="project-document" hidden>
+        <aside class="chapter-nav" aria-label="Project chapters"><p class="chapter-nav-label">Chapters</p><nav id="chapter-list"></nav></aside>
+        <article class="project-content"><h1 id="project-title"></h1><p id="project-overview" class="project-overview"></p>
+          <section id="project-blocks" class="project-blocks" hidden><h2>Building blocks</h2><ul id="blocks-list"></ul></section>
+          <section id="project-links" class="project-links" hidden><h2>Explore</h2><div id="links-list"></div></section>
+          <div id="chapter-content"></div>
+        </article>
+      </div>
+      <div id="result" hidden></div>
       <aside id="risk-warning" class="risk-warning" hidden role="alert">
         <strong>Safety warning</strong>
         <p>AI may make mistakes. DO NOT TRUST DANGEROUS ACTIVITIES.</p>
